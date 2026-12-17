@@ -1,0 +1,14 @@
+services:
+  ros2:
+    build: .
+    image: ros2-jazzy-unoq:latest
+    container_name: ros2_jazzy
+    network_mode: host
+    ipc: host
+    devices:
+      - "/dev/ttyUSB0:/dev/ttyUSB0"
+    environment:
+      ROS_DOMAIN_ID: "0"
+    stdin_open: true
+    tty: true
+    command: bash
